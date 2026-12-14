@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -10,9 +11,9 @@ pipeline {
 
         stage('SonarQube Analysis') {
             steps {
-                // Configure SONAR_TOKEN as a protected Jenkins environment variable
-                // before running this stage. Never commit the token to Git.
-                bat 'mvn sonar:sonar -Dsonar.token=%SONAR_TOKEN%'
+                withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
+                    bat 'mvn sonar:sonar -Dsonar.token=%SONAR_TOKEN%'
+                }
             }
         }
     }
