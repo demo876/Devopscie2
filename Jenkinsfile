@@ -11,8 +11,18 @@ pipeline {
 
         stage('SonarQube Analysis') {
             steps {
-                withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
-                    bat 'mvn sonar:sonar -Dsonar.token=%SONAR_TOKEN%'
+                withSonarQubeEnv('SonarQube-Local') {
+                    withCredentials([string(
+                        credentialsId: 'sonar-token-devopscie2',
+                        variable: 'SONAR_TOKEN'
+                    )]) {
+                        bat '''
+                            mvn -B sonar:sonar ^
+                            -Dsonar.projectKey=Devopscie2-Project ^
+                            -Dsonar.projectName=Devopscie2 ^
+                            -Dsonar.token=%SONAR_TOKEN%
+                        '''
+                    }
                 }
             }
         }
